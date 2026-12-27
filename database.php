@@ -1,6 +1,6 @@
 <?php
 $server = "sql103.infinityfree.com";
-$user = "if0_43789672";
+$database = "if0_43789672_books_for_all";
 $password = "lqOxJRn10f7P";
 $database = "if0_43789672_XXX";
 
