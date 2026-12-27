@@ -133,7 +133,7 @@ while ($row = $data->fetch_assoc()) {
 
     <script>
         function menu() {
-            window.location.href = 'home.php';
+            window.location.href = 'index.php';
         }
     </script>
 </body>

@@ -25,7 +25,7 @@ try {
             $_SESSION["adm"] = $row["is_adm"];
             $_SESSION["id_usuario"] = $row["id_usuario"];
             $_SESSION["isbn_editora"] = null;
-            header("Location: home.php");
+            header("Location: index.php");
         }
     } else {
 

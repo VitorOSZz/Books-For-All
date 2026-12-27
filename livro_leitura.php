@@ -92,7 +92,7 @@
              history.go(-1)
         }
         function menu() {
-            window.location.href = 'home.php';
+            window.location.href = 'index.php';
         }
     </script>
     <script>
