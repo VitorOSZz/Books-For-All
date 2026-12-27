@@ -22,4 +22,12 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           port: 21
-          server-dir: /books-for-all.infinityfree.me/
+          local-dir: ./
+          server-dir: /books-for-all.infinityfree.me/htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/.env
+            **/.env.*
+            **/vendor/**
