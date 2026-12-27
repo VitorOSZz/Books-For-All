@@ -98,7 +98,7 @@ while ($row = $data->fetch_assoc()) {
         }
         
         function menu() {
-            window.location.href = 'home.php';
+            window.location.href = 'index.php';
         }
     </script>
 </body>

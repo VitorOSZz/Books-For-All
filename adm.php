@@ -32,7 +32,7 @@ if ($row == true) {
     else {
     $_SESSION["adm"] = $row["is_adm"];
     $_SESSION["id_usuario"] = $row["id_usuario"];
-    header("Location: home.php");
+    header("Location: index.php");
     }
 } else {
     echo "login not found";
