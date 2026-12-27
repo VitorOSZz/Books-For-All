@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,8 +17,8 @@
     <main>
         <div id="login-box">
             <form name="login" method="POST" action="login_process.php">
-                Email: <input type="text" name="email" id="email">
-                Senha: <input type="text" name="senha" id="senha">
+                Email: <input type="email" name="email" id="email" required>
+                Senha: <input type="password" name="senha" id="senha" required>
                 <input type="submit" id="button" value="Entrar">
             </form>
             <form id="form-cadastro" action="cadastro.php">

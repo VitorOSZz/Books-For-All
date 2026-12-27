@@ -122,7 +122,7 @@ while ($row = $data->fetch_assoc()) {
             </div>
     
             <div id="read">
-                <a href="livro/livro.php?id=<?php echo $id ?>">
+                <a href="livro_leitura.php?id=<?php echo $id ?>">
                     Ler livro
                 </a>
             </div>

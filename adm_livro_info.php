@@ -1,39 +1,45 @@
 <?php
 include "database.php";
-$id = $_GET['id'] ?? null;
+
 session_start();
-$_SESSION["isbn_livro"] = $id;
 
-echo $_SESSION["isbn_livro"];
-$data = $conn->query("SELECT nome, sinopse, endereco_capa, isbn_editora, data_lancamento, genero FROM livro WHERE isbn_livro = " . $id);
-
-$nome = "Nome não encontrado";
-$sinopse = "Sinopse não encontrado";
-$endereco_capa = "Imagem nao encontrada";
-$isbn_editora = 0;
-$data_livro = "Data do livro não encontrado";
-$genero = "Genero não encontrado";
-while ($row = $data->fetch_assoc()) {
-    $nome = $row["nome"];
-    $sinopse = $row["sinopse"];
-    $endereco_capa = $row["endereco_capa"];
-    $isbn_editora = $row["isbn_editora"];
-
-    if ($row["data_lancamento"] !== null) {
-        $data_livro = $row["data_lancamento"];
-    }
-    $genero = $row["genero"];
+$id_livro = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+if (!$id_livro) {
+    header("Location: adm.php");
+    exit;
 }
-$autor = "Autor não encontrado";
-$data = $conn->query("SELECT nome_autor FROM autor WHERE isbn_livro = " . $id);
+
+$tem_id_livro = $conn->query("SHOW COLUMNS FROM livro LIKE 'id_livro'")->fetch_assoc();
+if ($tem_id_livro) {
+    $data = $conn->query("SELECT isbn_livro, nome, sinopse, endereco_capa, endereco_conteudo, isbn_editora, data_lancamento, genero FROM livro WHERE id_livro = " . $id_livro);
+} else {
+    $data = $conn->query("SELECT isbn_livro, nome, sinopse, endereco_capa, endereco_conteudo, isbn_editora, data_lancamento, genero FROM livro WHERE isbn_livro = " . $id_livro);
+}
+$row = $data->fetch_assoc();
+
+if (!$row) {
+    header("Location: adm.php");
+    exit;
+}
+
+$isbn_livro = (int) $row["isbn_livro"];
+$_SESSION["isbn_livro"] = $isbn_livro;
+
+$nome = $row["nome"];
+$sinopse = $row["sinopse"];
+$endereco_capa = $row["endereco_capa"];
+$endereco_conteudo = $row["endereco_conteudo"];
+$isbn_editora = (int) $row["isbn_editora"];
+$data_livro = $row["data_lancamento"] ?? "Data do livro não encontrada";
+$genero = $row["genero"] ?? "Genero não encontrado";
+
+$autor = "";
+$data = $conn->query("SELECT nome_autor FROM autor WHERE isbn_livro = " . $isbn_livro);
 while ($row = $data->fetch_assoc()) {
     $autor = $row["nome_autor"];
 }
 
-/*
-
-*/
-$editora = "Editora não encontrado";
+$editora = "Editora não encontrada";
 $data = $conn->query("SELECT nome FROM editora WHERE isbn_editora = " . $isbn_editora);
 while ($row = $data->fetch_assoc()) {
     $editora = $row["nome"];
@@ -48,6 +54,7 @@ while ($row = $data->fetch_assoc()) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $nome ?></title>
+    <link rel="stylesheet" href="root.css">
     <link rel="stylesheet" href="login.css">
 </head>
 
@@ -59,46 +66,74 @@ while ($row = $data->fetch_assoc()) {
         </div>
     </header>
 
-    <main style="flex-direction: column;">
+    <main class="admin-edit-page">
         <section id="book-details">
-            <div id="book-cover">
-
-                <img src="<?php echo $endereco_capa ?>" alt="">
-            </div>
-            <form name="form" method="POST" action="update.php">
-                <div id="book-info">
-                    <input type="text" name="nome" id="nome" value="<?php echo $nome; ?>"></input>
-                    <div class="line"></div>
-
-                    <p id="autor"><?php echo $autor ?></p>
-                    <div class="line"></div>
-
-                    <input type="text" name="data" id="data" value="<?php echo $data_livro ?>"></input>
-                    <div class="line"></div>
-
-                    <input type="text" name="genero" id="genero" value="<?php echo $genero ?>"></input>
-                    <div class="line"></div>
-
-                    <p id="editora"><?php echo $editora ?></p>
-                    <div class="line"></div>
-
-                    <input type="text" name="sinopse" id="sinopse" value="<?php echo $sinopse ?>"></input>
+            <aside class="admin-cover-column">
+                <div id="book-cover">
+                    <img src="<?php echo $endereco_capa ?>" alt="Capa do livro">
                 </div>
+            </aside>
+
+            <form class="admin-edit-form" name="form" method="POST" action="update.php">
+                <h2>Editar livro</h2>
+
+                <div id="book-info">
+                    <div class="form-field">
+                        <label for="isbn">ISBN</label>
+                        <input type="text" name="isbn" id="isbn" value="<?php echo $isbn_livro ?>">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="nome">Nome</label>
+                        <input type="text" name="nome" id="nome" value="<?php echo $nome ?>">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="autor">Autor</label>
+                        <input type="text" name="autor" id="autor" value="<?php echo $autor ?>">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="data">Data de lançamento</label>
+                        <input type="text" name="data" id="data" value="<?php echo $data_livro ?>">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="genero">Gênero</label>
+                        <input type="text" name="genero" id="genero" value="<?php echo $genero ?>">
+                    </div>
+
+                    <div class="form-field">
+                        <label>Editora</label>
+                        <p id="editora" class="readonly-field"><?php echo $editora ?></p>
+                    </div>
+
+                    <div class="form-field form-field-wide">
+                        <label for="sinopse">Sinopse</label>
+                        <textarea name="sinopse" id="sinopse"><?php echo $sinopse ?></textarea>
+                    </div>
+
+                    <div class="form-field form-field-wide">
+                        <label for="capa">SRC da capa</label>
+                        <input type="text" name="capa" id="capa" value="<?php echo $endereco_capa ?>">
+                    </div>
+
+                    <div class="form-field form-field-wide">
+                        <label for="txt">SRC do TXT</label>
+                        <input type="text" name="txt" id="txt" value="<?php echo $endereco_conteudo ?>">
+                    </div>
+                </div>
+
+                <button class="admin-update-button" type="submit">Atualizar livro</button>
+            </form>
         </section>
-        <button onclick="book()"> LER </button> 
     </main>
 
-    <footer>
-
-    </footer>
+    <footer></footer>
 
     <script>
-        function book() {
-            window.location.href = 'livro_leitura.php?id=<?php echo $id ?>';
-        }
-        
         function menu() {
-            window.location.href = 'index.php';
+            window.location.href = 'home.php';
         }
     </script>
 </body>

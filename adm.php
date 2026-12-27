@@ -10,35 +10,16 @@
         echo "fodasse";
     }
 
-    $sql = "SELECT isbn_livro, nome, endereco_capa FROM livro";
+    $tem_id_livro = $conn->query("SHOW COLUMNS FROM livro LIKE 'id_livro'")->fetch_assoc();
+    if ($tem_id_livro) {
+        $sql = "SELECT id_livro, nome, endereco_capa FROM livro";
+    } else {
+        $sql = "SELECT isbn_livro AS id_livro, nome, endereco_capa FROM livro";
+    }
     $query = $conn->query($sql);
 ?>
 
-<!DOCTYPE html><?php
-include("database.php");
-$email = $_POST['email'];
-$senha = $_POST['senha'];
-
-$sql = "SELECT id_usuario, email, senha, is_adm FROM usuario WHERE ((email = '$email') && (senha = '$senha'))";
-$query = $conn->query($sql);
-$row = $query->fetch_assoc();
-if ($row == true) {
-    session_start();
-    if ($row["is_adm"] == true) {
-        $_SESSION["id_usuario"] = $row["id_usuario"];
-        $_SESSION["adm"] = $row["is_adm"];
-        header("Location: adm.php");
-    }
-    else {
-    $_SESSION["adm"] = $row["is_adm"];
-    $_SESSION["id_usuario"] = $row["id_usuario"];
-    header("Location: index.php");
-    }
-} else {
-    echo "login not found";
-}
-
-?>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -63,14 +44,16 @@ if ($row == true) {
                 if ($book % 5 == 0) {
                     echo "<div class='adm-book-row' id='$rows'>";
                 }
-                $isbn = $row['isbn_livro'];
+
+                $id_livro = (int) $row['id_livro'];
                 $capa = $row['endereco_capa'];
                 $style = "width: 100%; height: 100%; object-fit: cover;";
                 echo "
-                    <a href='adm_livro_info.php?id=$isbn' class='book' id='$isbn'>
+                    <a href='adm_livro_info.php?id=$id_livro' class='book' id='$id_livro'>
                     <img src='$capa' style='$style'>
                     </a>";
-                    $book += 1;
+
+                $book += 1;
                 if ($book % 5 == 0) {
                     echo "</div>";
                     $rows += 1;

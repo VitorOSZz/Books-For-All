@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -22,7 +21,7 @@ header {
     align-items: center;
     justify-content: space-between;
     align-items: center;
-    
+
     padding: 40px 30px;
 }
 
@@ -86,6 +85,7 @@ main {
     font-size: 20px;
     height: 40px;
     margin-top: 10px;
+    cursor: pointer;
 }
 
 #form-cadastro {
@@ -99,6 +99,7 @@ main {
     border: none;
     background-color: transparent;
     color: var(--blue);
+    cursor: pointer;
 }
 
 #books-showcase {
@@ -256,52 +257,206 @@ footer {
     background-color: var(--cor-principal);
 }
 
-@media (max-width: 768px) {
-    #books-showcase {
-        width: 95%;
-    }
+.admin-edit-page {
+    align-items: center;
+    padding: 40px 24px;
+    background: var(--cor-fundo);
+}
 
-    .books-row {
-        gap: 12px;
-    }
+.admin-edit-page #book-details {
+    grid-template-columns: 320px minmax(0, 760px);
+    align-items: start;
+    justify-content: center;
+    width: min(1120px, 100%);
+    min-height: auto;
+    margin: 0 auto;
+    padding: 32px;
+    gap: 32px;
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: 18px;
+    box-shadow: var(--sombra);
+}
 
-    .book {
-        width: clamp(90px, 25vw, 140px);
-    }
+.admin-cover-column {
+    display: flex;
+    justify-content: center;
+}
 
-    #login-box {
-        width: 85%;
-    }
+.admin-edit-page #book-cover {
+    width: 280px;
+    height: 420px;
+    border-radius: 10px;
+    background: var(--cor-principal-claro);
+    box-shadow: 0 10px 24px rgba(55, 25, 20, 0.12);
+}
 
-    #book-details {
+.admin-edit-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
+}
+
+.admin-edit-form h2 {
+    color: var(--cor-texto);
+    font-size: 28px;
+}
+
+.admin-edit-form #book-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto;
+    width: 100%;
+    gap: 16px;
+    padding: 20px;
+    background: #fbf8f5;
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 7px;
+}
+
+.form-field-wide {
+    grid-column: 1 / -1;
+}
+
+.form-field label {
+    color: var(--cor-texto);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-field input,
+.form-field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    color: var(--cor-texto);
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda-input);
+    border-radius: 7px;
+    font: inherit;
+}
+
+.form-field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    border-color: var(--cor-principal);
+    outline: 3px solid rgba(201, 37, 24, 0.12);
+}
+
+.readonly-field {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    background: #eee8e2;
+    border: 1px solid var(--cor-borda);
+    border-radius: 7px;
+}
+
+.admin-update-button {
+    align-self: flex-end;
+    min-width: 180px;
+    min-height: 46px;
+    padding: 10px 18px;
+    color: var(--white);
+    background: var(--cor-principal);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.admin-update-button:hover {
+    background: var(--cor-principal-hover);
+}
+
+@media (max-width: 900px) {
+    .admin-edit-page #book-details {
         grid-template-columns: 1fr;
+        width: 100%;
+    }
+
+    .admin-cover-column {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-edit-page {
+        padding: 20px 12px;
+    }
+
+    .admin-edit-page #book-details {
         padding: 20px;
+        gap: 20px;
     }
 
-    #book-cover {
-        max-width: 100%;
+    .admin-edit-form #book-info {
+        grid-template-columns: 1fr;
     }
 
-    #book-info {
+    .form-field-wide {
+        grid-column: auto;
+    }
+
+    .admin-edit-page #book-cover {
+        width: min(280px, 90vw);
+        height: 420px;
+    }
+
+    .admin-update-button {
         width: 100%;
     }
 }
 
 @media (max-width: 400px) {
-    .books-row {
-        justify-content: center;
+    header {
+        flex-direction: column;
+        height: auto;
+        padding: 20px;
     }
 
-    .book {
-        width: clamp(90px, 28vw, 120px);
+    header a {
+        font-size: 36px;
     }
 
     #logo {
-        width: 250px;
+        width: 100%;
+        justify-content: center;
     }
 
-    #book-cover {
-        width: 240px;
-        height: 340px;
+    #login-box {
+        width: 90%;
+    }
+
+    #book-details {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .admin-edit-page #book-details {
+        padding: 20px;
+    }
+
+    .admin-edit-form {
+        gap: 15px;
+    }
+
+    .admin-update-button {
+        padding: 10px 15px;
+        font-size: 14px;
     }
 }

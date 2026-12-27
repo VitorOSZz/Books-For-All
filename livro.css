@@ -1,0 +1,83 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    align-items: center;
+    justify-content: center;
+    background-color: gray;
+}
+
+#page-scroll {
+    height: 100%;
+    width: 35%;
+    overflow: scroll;
+}
+
+.page {
+    display: flex;
+    padding: 10px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5vh;
+    margin-top: 5vh;
+    height: 90%;
+    width: 100%;
+    background-color: rgb(255, 255, 255);
+}
+
+.page p {
+    font-size: 13px;
+    text-align: justify;
+}
+
+#menu {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: red;
+    top: 80%;
+    width: 80vw;
+    height: 15vh;
+    position: absolute;
+}
+
+#menu img {
+    width: 50px;
+    height: 50px;
+}
+
+#sair {
+    height: 50px;
+    width: 50px;
+}
+
+#controle {
+    display: flex;
+    height: 50px;
+    width: 200px;
+    justify-content: space-evenly;
+}
+
+#controle div {
+    height: 50px;
+    width: 50px;
+}
+
+#velocidade {
+    display: flex;
+    height: 50px;
+    width: 125px;
+    justify-content: space-evenly;
+}
+
+#velocidade div {
+    height: 50px;
+    width: 50px;
+}
